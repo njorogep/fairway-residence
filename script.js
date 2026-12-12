@@ -175,21 +175,6 @@
     });
   })();
 
-  // ---------- Amenities flip cards (tap-to-flip on touch devices) ----------
-  (function(){
-    const cards = document.querySelectorAll('.amenity');
-    if(!cards.length) return;
-    const supportsHover = window.matchMedia('(hover: hover)').matches;
-    if(supportsHover) return; // desktop/hover devices use CSS :hover
-    cards.forEach(c => {
-      c.addEventListener('click', () => {
-        const wasFlipped = c.classList.contains('flipped');
-        cards.forEach(x => x.classList.remove('flipped'));
-        if(!wasFlipped) c.classList.add('flipped');
-      });
-    });
-  })();
-
   // ---------- Dated events: sort upcoming, retire past ones automatically ----------
   // Any element with data-event-date="YYYY-MM-DD" counts as expired from the day after that date.
   (function(){
