@@ -56,7 +56,7 @@
 
     // Close if resized back to desktop width
     window.addEventListener('resize', () => {
-      if(window.innerWidth > 1140 && isOpen()) closeMenu();
+      if(window.innerWidth > 1220 && isOpen()) closeMenu();
     });
   })();
 
@@ -185,6 +185,10 @@
     };
     // Homepage feature band / hero pill / teasers: hide once the event has passed
     document.querySelectorAll('[data-event-date]:not(.ev-card)').forEach(el => { if(isPast(el)) el.hidden = true; });
+    // When several events are lined up, the homepage only features the soonest one that hasn't passed
+    ['.ev-band', '.hero-live'].forEach(sel => {
+      document.querySelectorAll(sel + '[data-event-date]:not([hidden])').forEach((el, i) => { if(i > 0) el.hidden = true; });
+    });
     // "In 12 days" / "Tomorrow" / "Tonight" countdown labels
     document.querySelectorAll('[data-countdown]').forEach(el => {
       const [y, m, d] = el.dataset.countdown.split('-').map(Number);

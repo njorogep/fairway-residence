@@ -69,10 +69,10 @@
   }
   .nav{
     display:flex; align-items:center; justify-content:space-between;
-    padding:2px 32px;
-    max-width:1180px; margin:0 auto;
+    padding:2px 32px; gap:24px;
+    max-width:1260px; margin:0 auto;
   }
-  .nav-links{display:flex; gap:22px; font-size:14px;}
+  .nav-links{display:flex; gap:18px; font-size:14px;}
   .nav-links a{text-decoration:none; color:var(--ink); white-space:nowrap; transition:color 150ms var(--ease);}
   .nav-links a:hover{color:var(--clay);}
   .btn{
@@ -138,9 +138,9 @@
   }
   .mobile-nav a:last-child{border-bottom:none;}
   .mobile-nav a:hover{background:var(--raised);}
-  .mobile-nav.open{max-height:400px; border-top-width:1px;}
+  .mobile-nav.open{max-height:640px; border-top-width:1px;}
 
-  @media (max-width:1140px){
+  @media (max-width:1220px){
     .nav-links{display:none;}
     .hamburger{display:flex;}
     .mobile-nav{display:flex;}
@@ -673,3 +673,26 @@
   }
   @media (max-width:640px){ .hero-arrow{display:none;} }
   @media (max-width:560px){ .day-track{grid-template-columns:1fr;} }
+
+  /* ---------- Menu page ---------- */
+  .mn-tabs .chip{text-decoration:none;}
+  .mn-tabs .chip.mn-top{background:var(--deep); border-color:var(--deep); color:var(--bg); font-weight:600;}
+  .mn-body{padding-bottom:40px;}
+  .mn-group{scroll-margin-top:190px; margin-bottom:56px;}
+  .mn-group-head{margin-bottom:8px; padding-bottom:14px; border-bottom:2px solid var(--ink);}
+  .mn-group-head h2{font-size:clamp(32px,4vw,48px); margin-top:6px;}
+  .mn-group-head p{margin:6px 0 0; color:var(--ink-soft);}
+  .mn-sec{scroll-margin-top:190px; padding:26px 0 8px; border-bottom:1px solid var(--line);}
+  .mn-sec h3{font-size:clamp(20px,2vw,24px); margin-bottom:14px;}
+  .mn-list{list-style:none; margin:0; padding:0; columns:2 320px; column-gap:56px;}
+  .mn-list li{display:flex; align-items:baseline; gap:10px; padding:7px 0; break-inside:avoid; font-size:15.5px;}
+  .mn-list li::after{content:none;}
+  .mn-name{flex:1 1 auto; position:relative; overflow:hidden; white-space:nowrap; text-overflow:clip;}
+  .mn-name::after{content:" ................................................................................................................................................"; color:rgba(27,31,26,0.25); letter-spacing:2px; padding-left:6px;}
+  .mn-price{flex:none; font-variant-numeric:tabular-nums; font-weight:600; color:var(--gold-ink);}
+  .mn-note{color:var(--ink-muted); font-size:14px; margin-top:28px; max-width:70ch;}
+  @media (max-width:640px){
+    .mn-name{white-space:normal;}
+    .mn-name::after{content:none;}
+    .mn-list li{justify-content:space-between; border-bottom:1px dotted var(--line);}
+  }
